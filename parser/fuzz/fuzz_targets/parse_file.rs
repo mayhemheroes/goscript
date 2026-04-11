@@ -4,9 +4,7 @@
 
 #![no_main]
 use arbitrary::Arbitrary;
-use go_parser::errors::ErrorList;
-use go_parser::objects::Objects;
-use go_parser::{parse_file, FileSet};
+use go_parser::{parse_file, AstObjects, ErrorList, FileSet};
 use libfuzzer_sys::fuzz_target;
 
 #[derive(Arbitrary, Debug)]
@@ -17,7 +15,7 @@ struct Input {
 
 fuzz_target!(|input: Input| {
     let mut fs = FileSet::new();
-    let o = &mut Objects::new();
+    let o = &mut AstObjects::new();
     let el = &mut ErrorList::new();
     let _ = parse_file(o, &mut fs, el, "/a", &input.src, input.trace);
 });
