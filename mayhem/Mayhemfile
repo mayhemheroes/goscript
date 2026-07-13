@@ -1,0 +1,6 @@
+project: goscript
+target: parse_file
+
+cmds:
+  - cmd: /mayhem/parse_file
+    libfuzzer: true
